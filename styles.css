@@ -1,0 +1,461 @@
+:root{
+  /* base (light) theme variables */
+  --bg: #f7f8fb;
+  --text: #0e0f10;
+  --muted: #606268;
+  --card: #ffffff;             /* card & panel background */
+  --card-contrast: #fafafa;    /* section alternate bg */
+  --line: #e9eee;
+  --accent: #5b2a86;          /* dark purple accent */
+  --accent-bright: #7d46b2;
+  --neon-color: 125,70,178;   /* RGB used for neon glows */
+  --neon: rgba(125,70,178,0.12);
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(10, 6, 9, 0.06);
+  --speed: 320ms;
+  --btn-text: #ffffff;
+  --btn-bg: var(--card);
+  --glass: rgba(255,255,255,0.6);
+
+  /* nav background (changes with theme) */
+  --nav-bg: rgba(255,255,255,0.62);
+  --nav-backdrop: blur(6px);
+
+  /* hero text colour forced to a light tone (always) */
+  --hero-text: #f6f6f8;
+
+  /* contact borders: light theme uses dark-ish border so fields don't blend,
+     focus glow uses neon accent tint */
+  --contact-border: rgba(0,0,0,0.12);
+  --contact-focus: rgba(125,70,178,0.14);
+  --contact-inner-shadow: rgba(0,0,0,0.04);
+
+  /* extra accents */
+  --turquoise: #00d1c7;
+  --turquoise-2: #00b3ad;
+  --neon-yellow-rgb: 255,204,51;
+}
+
+/* Basic reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--text);
+  background:linear-gradient(180deg,var(--bg),#ffffff);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.6;
+}
+
+/* Containers */
+.container{
+  width:min(1120px,100%);
+  margin-inline:auto;
+  padding-top:6px;
+}
+
+/* HEADER & HERO */
+.site-header{
+  position:relative;
+  min-height:85vh; /* hero covers most of viewport; ends slightly above bottom */
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+
+/* HERO BACKGROUND (parallax image) */
+.hero-bg{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:78vh; /* ends a bit higher than header bottom */
+  z-index:0;
+  pointer-events:none;
+  will-change:transform;
+  overflow:hidden;
+}
+.hero-bg img{
+  width:110%;
+  height:110%;
+  object-fit:cover;
+  display:block;
+  transform:translate3d(0,0,0);
+  transition:transform 0.2s linear;
+  filter:brightness(.55) blur(10px) contrast(1.02) saturate(1.03); /* przyciemnione i zblurowane */
+  will-change:transform, filter;
+}
+
+/* overlay for stronger dim */
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(6,6,8,0.28), rgba(6,6,8,0.3));
+  z-index:1;
+  pointer-events:none;
+  mix-blend-mode: multiply;
+}
+
+/* NAV (półprzezroczyste, zawsze nad hero) */
+.nav-wrap{
+  position:relative;
+  z-index:8;
+  pointer-events:auto;
+}
+.nav{
+  position:relative;
+  z-index:9;
+  display:flex; align-items:center; justify-content:space-between; padding:18px 0;
+  background:var(--nav-bg);
+  backdrop-filter: var(--nav-backdrop);
+  border-radius:12px;
+  margin-top:12px;
+  padding:12px 18px;
+}
+.brand{
+  font-weight:700; font-size:1.12rem; color:var(--text); text-decoration:none;
+}
+.menu{ display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.menu a{ text-decoration:none; color:var(--text); padding:8px 10px; border-radius:10px; font-weight:500; transition:all var(--speed); }
+.menu a:hover{ transform:translateY(-4px); color:var(--accent); text-shadow:0 0 12px rgba(var(--neon-color),0.22) }
+.btn{
+  border:1px solid var(--line);
+  background:var(--btn-bg);
+  color:var(--text);
+  border-radius:999px;
+  padding:8px 12px;
+  cursor:pointer;
+}
+.btn-ghost{ background:transparent; }
+.btn-primary{
+  background:linear-gradient(180deg,var(--accent-bright),var(--accent));
+  color:var(--btn-text);
+  border-color:transparent;
+  padding:10px 14px;
+  font-weight:600;
+  box-shadow: 0 14px 40px rgba(var(--neon-color),0.18), 0 0 34px rgba(var(--neon-color),0.08) inset;
+}
+.btn-primary:hover{ transform:translateY(-3px); filter:brightness(1.03) }
+
+/* HERO CONTENT layer on top of bg */
+.hero{
+  position:relative;
+  z-index:9;
+  padding:calc(12vh) 0 20vh; /* content sits higher so hero image ends above */
+  text-align:center;
+}
+.hero-inner{ max-width:920px; margin-inline:auto; position:relative; z-index:11; }
+
+/* TITLE & SUBTITLE — ALWAYS LIGHT (użytkownik prosił) */
+.hero h1,
+.hero-sub {
+  color: var(--hero-text) !important;
+  text-shadow: 0 6px 28px rgba(0,0,0,0.45);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.hero p.hero-sub { margin-top:6px; color: var(--hero-text) !important; opacity:0.96; }
+
+/* Ensure links/buttons in hero remain readable */
+.hero .btn { z-index:12; }
+
+/* Sections after hero */
+.section{ padding:68px 0; background:transparent; position:relative; z-index:3 }
+.section-alt{ background:var(--card-contrast) }
+.section-head{text-align:center; margin-bottom:26px}
+.section h2{ font-size:clamp(1.5rem,3.4vw,2.1rem); margin:0 0 6px; color:var(--text) }
+.section p{ color:var(--muted); margin:0 }
+
+/* Grids */
+.grid{ display:grid; gap:18px }
+.grid-3{ grid-template-columns:repeat(3,1fr) }
+.grid-2{ grid-template-columns:repeat(2,1fr) }
+@media (max-width:980px){ .grid-3{ grid-template-columns:1fr 1fr } }
+@media (max-width:700px){ .grid-3, .grid-2{ grid-template-columns:1fr } }
+
+/* Cards (apply neon-hover to many cards via class) */
+.card{
+  background:var(--card);
+  color:var(--text);
+  border-radius:var(--radius);
+  padding:20px;
+  border:0px solid var(--line);
+  box-shadow:var(--shadow);
+  transition:transform var(--speed), box-shadow var(--speed), background var(--speed), border-color var(--speed);
+  position:relative;
+  overflow:visible;
+}
+
+/* DEFAULT hover for all cards: small lift, deeper shadow — overridden by neon-hover for scale/smooth color */
+.card:hover{ transform:translateY(-6px); box-shadow:10px 22px 48px rgba(119, 24, 106, 0.322) }
+
+/* SMALLER, SMOOTH NEON: lekki scale + płynna zmiana koloru cienia;
+   teraz też reaguje na focus-visible (keyboard) */
+.neon-hover{
+  transition:transform .28s cubic-bezier(.2,.9,.25,1), box-shadow .28s cubic-bezier(.2,.9,.25,1);
+  will-change:transform, box-shadow;
+  transform-origin:center center;
+}
+.neon-hover::after{
+  content:"";
+  position:absolute;
+  /* --- FIX: wypełnienie pseudo-elementu, żeby neon był widoczny na WSZYSTKICH kartach --- */
+  border-radius:calc(var(--radius) + 8px);
+  pointer-events:none;
+  box-shadow: 0 6px 20px rgba(125,70,178,0.06);
+  opacity:0;
+  transition:opacity .28s ease, transform .28s ease, box-shadow .28s ease, filter .28s ease;
+  z-index:0;
+  mix-blend-mode:screen;
+  filter: blur(2px);
+}
+/* on hover or keyboard focus: slight scale and smooth color-shifting shadow */
+.neon-hover:hover,
+.neon-hover:focus-within,
+.neon-hover:focus,
+.neon-hover:focus-visible {
+  transform: scale(1.07) translateY(-6px); /* subtle but noticeable */
+  outline: none;
+}
+.neon-hover:hover::after,
+.neon-hover:focus-within::after,
+.neon-hover:focus::after,
+.neon-hover:focus-visible::after {
+  opacity:1;
+  transform:translateY(-6px);
+  animation: neonColorShift 2.4s infinite linear;
+}
+
+/* Color-shift animation: smoothly changes the shadow color through a subtle palette */
+@keyframes neonColorShift{
+  0%{
+    box-shadow: 0 10px 26px rgba(125,70,178,0.10), 0 4px 16px rgba(125,70,178,0.06);
+  }
+  50%{
+    box-shadow: 0 12px 32px rgba(145,80,200,0.12), 0 6px 20px rgba(145,80,200,0.07);
+  }
+  100%{
+    box-shadow: 0 10px 26px rgba(125,70,178,0.10), 0 4px 16px rgba(125,70,178,0.06);
+  }
+}
+
+/* --- Opinie: słabszy żółty neon przy hover --- */
+.review.neon-hover:hover{
+  transform: scale(1.04) translateY(-4px);
+}
+.review.neon-hover::after{
+  /* domyślnie bez animacji aż do hover */
+  animation: none;
+}
+.review.neon-hover:hover::after{
+  /* żółtawy, delikatniejszy glow */
+  animation: neonReview 2.6s ease-in-out infinite;
+  box-shadow:
+    0 10px 22px rgba(var(--neon-yellow-rgb),0.20),
+    0 6px 16px rgba(var(--neon-yellow-rgb),0.10);
+  opacity:.85;
+  filter: blur(2px);
+}
+@keyframes neonReview{
+  0%{ box-shadow: 0 10px 22px rgba(var(--neon-yellow-rgb),0.18), 0 6px 16px rgba(var(--neon-yellow-rgb),0.10); }
+  50%{ box-shadow: 0 12px 26px rgba(var(--neon-yellow-rgb),0.22), 0 8px 18px rgba(var(--neon-yellow-rgb),0.12); }
+ 100%{ box-shadow: 0 10px 22px rgba(var(--neon-yellow-rgb),0.18), 0 6px 16px rgba(var(--neon-yellow-rgb),0.10); }
+}
+
+/* Stat numbers */
+.stat-card{ text-align:center; padding:26px 18px; }
+.stat-number{ font-size:2rem; font-weight:800; color:var(--accent); margin-bottom:6px; }
+.stat-label{ color:var(--muted); font-weight:600; }
+
+/* Pricing specifics */
+.price{ font-weight:700; font-size:1.3rem; margin:.2rem 0 .8rem; color:var(--text) }
+.list{ margin:0; padding-left:18px; color:var(--muted) }
+
+/* Gallery masonry - NO neon-hover here */
+.masonry{
+  columns:3 300px; column-gap:16px;
+  margin-top:6px;
+  position:relative; z-index:2;
+}
+.tile{ break-inside:avoid; margin:0 0 16px 0; overflow:hidden; border-radius:14px; border:1px solid var(--line); background:var(--card); cursor:zoom-in; }
+.tile img{ width:100%; height:auto; display:block; transition:transform .6s cubic-bezier(.2,.9,.2,1), filter .45s; will-change:transform, filter; }
+.tile:hover img{ transform:scale(1.03); filter:contrast(1.02) saturate(1.04) }
+@media (max-width:900px){ .masonry{ columns:2 220px } }
+@media (max-width:600px){ .masonry{ columns:1 100% } }
+
+/* Reviews carousel */
+.reviews-wrap{
+  display:flex; align-items:center; gap:12px; position:relative;
+}
+.reviews{
+  display:flex; gap:12px; overflow-x:auto; padding:12px; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:8px 6px;
+}
+.reviews::-webkit-scrollbar{ display:none }
+.review{ min-width:260px; max-width:320px; flex:0 0 auto; border-radius:14px; padding:18px; background:var(--card) }
+.review .stars{ color:#ffcc33; font-size:1.1rem; margin-bottom:8px }
+.rev-btn{
+  border:0; background:var(--card); width:44px; height:44px; border-radius:999px;
+  box-shadow:var(--shadow); cursor:pointer; font-size:1.6rem; display:grid; place-items:center;
+}
+.rev-btn:hover{ transform:translateY(-4px); color:var(--accent); text-shadow:0 0 12px rgba(var(--neon-color),0.2) }
+
+/* Blog */
+.blog-post .meta{ color:var(--muted); font-size:.9rem; margin-top:-6px }
+.blog-post .excerpt{ margin:.6rem 0 0 }
+.blog-post .more{ display:none; margin-top:.6rem; color:var(--text) }
+.blog-post[aria-expanded="true"] .more{ display:block }
+.link{ background:transparent; border:none; color:var(--accent); padding:0; margin-top:10px; font-weight:700; cursor:pointer; position:relative }
+.link::after{ content:""; position:absolute; left:0; bottom:-2px; width:100%; height:2px; background:var(--accent-bright); transform:scaleX(0); transform-origin:left; transition:transform var(--speed) }
+.link:hover::after{ transform:scaleX(1) }
+
+/* Form elements — contact: wyraźne obramowanie + wewnętrzny cień */
+.form .field{ display:grid; gap:8px; margin-bottom:12px }
+.contact-form input, .contact-form textarea {
+  width:100%;
+  padding:11px 12px;
+  border-radius:12px;
+  border:1px solid var(--contact-border);
+  background:var(--card);
+  color:var(--text);
+  outline:none;
+  transition:border .18s ease, box-shadow .18s ease, background var(--speed);
+  box-shadow: inset 0 1px 0 0 var(--contact-inner-shadow);
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder{ color:rgba(0,0,0,0.34) }
+
+/* focus: more wyraźne obramowanie i delikatny neonowy glow */
+.contact-form input:focus, .contact-form textarea:focus{
+  border-color: var(--contact-focus);
+  box-shadow: 0 6px 26px rgba(125,70,178,0.06), 0 0 0 6px rgba(125,70,178,0.06);
+}
+
+/* Submit button: kontrastujące ciemne obramowanie i lekki 3D */
+.contact-submit{
+  display:inline-block;
+  border-radius:12px;
+  padding:10px 14px;
+  border:1px solid var(--contact-border);
+  background: linear-gradient(180deg,var(--accent-bright),var(--accent));
+  color:var(--btn-text);
+  cursor:pointer;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12), 0 6px 18px rgba(var(--neon-color),0.06) inset;
+  transition:transform .16s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.contact-submit:hover{ transform:translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.16), 0 6px 18px rgba(var(--neon-color),0.08) inset; }
+.contact-submit:focus{ outline:none; border-color:var(--contact-focus); box-shadow: 0 10px 34px rgba(125,70,178,0.09) }
+
+/* Map */
+.map{ width:100%; height:240px; border-radius:12px; overflow:hidden; margin-top:10px; border:1px solid var(--line); background:var(--card) }
+.map iframe{ width:100%; height:100%; border:0; background:transparent }
+
+/* lightbox */
+.lightbox{
+  position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+  background:rgba(2,2,6,0.75); z-index:120; padding:20px;
+}
+.lightbox[aria-hidden="false"]{ display:flex; }
+.lb-stage{ max-width:1100px; max-height:85vh; width:calc(100% - 160px); display:flex; align-items:center; justify-content:center; position:relative; }
+.lb-stage img{ max-width:100%; max-height:85vh; border-radius:10px; box-shadow:0 24px 70px rgba(0,0,0,0.6); }
+.lb-caption{ margin-top:10px; color:#fff; text-align:center; font-size:.95rem; opacity:.95 }
+.lb-close, .lb-prev, .lb-next{
+  position:fixed; z-index:125; background:transparent; border:0; color:#fff; font-size:20px; cursor:pointer; padding:12px;
+}
+.lb-close{ top:18px; right:20px; }
+.lb-prev{ left:18px; top:50%; transform:translateY(-50%); }
+.lb-next{ right:18px; top:50%; transform:translateY(-50%); }
+
+/* small helpers */
+.mini-cta{ margin-top:10px }
+.muted{ color:var(--muted) }
+.small{ font-size:.9rem; color:var(--muted) }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:10px }
+@media (max-width:700px){ .two{ grid-template-columns:1fr } }
+
+/* to-top */
+.to-top{
+  position:fixed; right:18px; bottom:18px; width:44px; height:44px; display:grid; place-items:center;
+  border-radius:999px; background:var(--card); border:1px solid var(--line); text-decoration:none; color:var(--text);
+  box-shadow:var(--shadow); opacity:.95; transition:transform var(--speed);
+}
+.to-top:hover{ transform:translateY(-4px) }
+
+/* reveal on scroll */
+.reveal{ opacity:0; transform:translateY(16px); will-change:opacity, transform; transition:opacity .7s ease, transform .75s ease }
+.reveal.visible{ opacity:1; transform:none }
+.delay-1{ transition-delay:.08s } .delay-2{ transition-delay:.16s }
+
+/* --- HERO CTA: delikatne animacje przy najechaniu --- */
+.btn-hero{
+  position:relative;
+  transform-origin:center;
+  transition: transform .24s ease, box-shadow .24s ease, filter .24s ease;
+}
+.btn-hero:hover{
+  transform: translateY(-3px) scale(1.045);
+  box-shadow: 0 12px 34px rgba(var(--neon-color),0.18);
+  animation: btnPulse 900ms ease-in-out 1;
+}
+@keyframes btnPulse{
+  0%{ filter: brightness(1); }
+  40%{ filter: brightness(1.06); }
+  100%{ filter: brightness(1); }
+}
+
+/* --- BOOKSY: turkus + neon przy hover --- */
+.btn-booksy:hover{
+  background: linear-gradient(180deg, var(--turquoise), var(--turquoise-2));
+  color:#0b0b11 !important;
+  box-shadow:
+    0 16px 42px rgba(0, 209, 199, 0.28),
+    0 0 34px rgba(0, 209, 199, 0.18) inset;
+  text-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+/* Dark theme overrides - update all main variables so components switch smoothly */
+body.dark{
+  --bg: #07050b;
+  --text: #f6f6f8;
+  --muted: #b8b6be;
+  --card: #0b0b11;            /* main card bg in dark */
+  --card-contrast: #07070b;   /* section alternate bg */
+  --line: rgba(255,255,255,0.04);
+  --neon: rgba(125,70,178,0.12);
+  --accent: #d8b3ff;         /* lighter purple for contrast on dark */
+  --accent-bright: #c08cff;
+  --neon-color: 200,160,255;
+  --shadow: 0 14px 36px rgba(0,0,0,0.6);
+  --btn-text: #0b0b0f;
+  --btn-bg: var(--card);
+  --nav-bg: rgba(10,10,16,0.42);
+  --nav-backdrop: blur(8px);
+  background: linear-gradient(180deg,#030205,#0a0a10);
+
+  /* keep hero text same light tone even in dark (variable already light) */
+  --hero-text: #f6f6f8;
+
+  /* contact borders in dark mode: make them visible (delikatnie jaśniejsze) */
+  --contact-border: rgba(255,255,255,0.06);
+  --contact-focus: rgba(200,160,255,0.16);
+  --contact-inner-shadow: rgba(255,255,255,0.02);
+
+  /* dark accents */
+  --turquoise: #34e6db;
+  --turquoise-2: #12cfc3;
+}
+
+/* Accessibility: focus outlines for keyboard users only (adds class 'show-focus' on Tab) */
+.show-focus :focus{ outline:3px solid rgba(125,70,178,0.25); outline-offset:3px; border-radius:8px }
+
+/* responsive tweaks */
+@media (max-width:560px){
+  .menu a{ padding:8px 10px; font-size:.95rem }
+  .hero p{ font-size:.95rem }
+  .hero{ padding:18vh 0 18vh } /* smaller hero padding on mobile */
+  .hero-bg{ height:56vh } /* less tall on mobile */
+  .hero-bg img{ transform: translate3d(0,0,0); filter:brightness(.55) blur(6px); } /* lighter blur on mobile for perf */
+}
+
+/* ensure text contrasts over cards in both themes */
+.card, .tile, .modal-panel, .map, .btn { color: var(--text); background: var(--card); border-color: var(--line); }

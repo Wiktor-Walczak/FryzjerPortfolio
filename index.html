@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Fryzur — Minimal & Neon</title>
+  <meta name="description" content="Minimalistyczne studio fryzur — cennik, galeria, opinie, blog i kontakt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top" class="light">
+
+  <header class="site-header" id="siteHeader">
+    <!-- HERO BACKGROUND IMAGE (parallax) -->
+    <div class="hero-bg" aria-hidden="true">
+      <!-- W folderze Images spodziewany plik: Hero-Photo.jpg -->
+      <img src="Images/Hero-Photo.jpg" alt="Studio Fryzur — hero" id="heroImage" />
+      <div class="hero-overlay" aria-hidden="true"></div>
+    </div>
+
+    <!-- NAV (półprzezroczyste, zawsze nad hero) -->
+    <div class="nav-wrap">
+      <div class="container nav" role="navigation" aria-label="Główne menu">
+        <a class="brand" href="#top">Studio Fryzur</a>
+
+        <nav class="menu">
+          <a href="#about">O nas</a>
+          <a href="#stats">Statystyki</a>
+          <a href="#pricing">Cennik</a>
+          <a href="#gallery">Galeria</a>
+          <a href="#reviews">Opinie</a>
+          <a href="#blog">Blog</a>
+          <a href="#contact" class="btn">Kontakt</a>
+          <button id="darkToggle" class="btn btn-ghost" aria-pressed="false" title="Tryb ciemny">🌙</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- HERO CONTENT -->
+    <div class="hero container">
+      <div class="hero-inner">
+        <h1 class="reveal">Nowoczesne cięcie, klasyczny komfort.</h1>
+        <p class="reveal delay-1 hero-sub">Minimalistyczne studio fryzur — ostre linie, miękkie wykończenia i profesjonalna pielęgnacja dopasowana do Ciebie.</p>
+        <div class="cta-group reveal delay-2">
+          <a href="#pricing" class="btn btn-primary btn-hero">Zobacz cennik</a>
+          <a href="#gallery" class="btn btn-ghost btn-hero">Zobacz portfolio</a>
+          <!-- Link do Booksy (wstaw swój) -->
+          <a class="btn btn-primary btn-hero btn-booksy" href="https://booksy.com/your-booksy-link" target="_blank" rel="noopener">Zarezerwuj (Booksy)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- O NAS -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>O nas</h2>
+          <p>Jesteśmy zespołem stylistów, którzy łączą precyzję z kreatywnością. Stawiamy na jakość usług, komfort i dopasowaną pielęgnację.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card reveal neon-hover">
+            <h3>Nasze wartości</h3>
+            <ul class="list">
+              <li>Profesjonalizm i edukacja</li>
+              <li>Indywidualne podejście do klienta</li>
+              <li>Świadoma pielęgnacja i bezpieczne produkty</li>
+            </ul>
+          </article>
+          <article class="card reveal neon-hover delay-1">
+            <h3>Studio</h3>
+            <p class="muted">Przyjemne, jasne wnętrze z minimalistycznym designem i przyjazną atmosferą. Zapewniamy napoje i chwile relaksu podczas zabiegu.</p>
+            <div class="mini-cta">
+              <a href="#contact" class="link">Kontakt & dojazd →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATYSTYKI (liczniki) -->
+    <section id="stats" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Nasze liczby</h2>
+          <p>Kilka cyfr, które mówią o naszym doświadczeniu.</p>
+        </div>
+        <div class="grid grid-3 reveal stats-grid">
+          <div class="card neon-hover stat-card">
+            <div class="stat-number" data-target="12000">0</div>
+            <div class="stat-label">Zadowolonych klientów</div>
+          </div>
+          <div class="card neon-hover stat-card">
+            <div class="stat-number" data-target="12">0</div>
+            <div class="stat-label">Lat doświadczenia</div>
+          </div>
+          <div class="card neon-hover stat-card">
+            <div class="stat-number" data-target="850">0</div>
+            <div class="stat-label">Koloryzacji / rok</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENNIK -->
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Cennik usług</h2>
+          <p>Prosto i przejrzyście. Wszystkie ceny orientacyjne, końcowa wycena po konsultacji.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card reveal neon-hover">
+            <h3>Strzyżenie damskie</h3>
+            <p class="price">120 zł</p>
+            <ul class="list">
+              <li>Konsultacja</li>
+              <li>Mycie + masaż</li>
+              <li>Cięcie + stylizacja</li>
+            </ul>
+          </article>
+          <article class="card reveal neon-hover delay-1">
+            <h3>Strzyżenie męskie</h3>
+            <p class="price">90 zł</p>
+            <ul class="list">
+              <li>Konturowanie</li>
+              <li>Modelowanie</li>
+              <li>Pielęgnacja</li>
+            </ul>
+          </article>
+          <article class="card reveal neon-hover delay-2">
+            <h3>Koloryzacja</h3>
+            <p class="price">od 220 zł</p>
+            <ul class="list">
+              <li>Balayage / toner</li>
+              <li>Pielęgnacja po zabiegu</li>
+              <li>Stylizacja</li>
+            </ul>
+          </article>
+
+          <article class="card reveal neon-hover">
+            <h3>Modelowanie</h3>
+            <p class="price">80–150 zł</p>
+            <ul class="list">
+              <li>Na szczotkę / loki</li>
+              <li>Upięcia okolicznościowe</li>
+            </ul>
+          </article>
+          <article class="card reveal neon-hover delay-1">
+            <h3>Zabieg regeneracyjny</h3>
+            <p class="price">140 zł</p>
+            <ul class="list">
+              <li>Keratyna / maska na miarę</li>
+              <li>Sauna parowa</li>
+            </ul>
+          </article>
+          <article class="card reveal neon-hover delay-2">
+            <h3>Strzyżenie dzieci</h3>
+            <p class="price">60 zł</p>
+            <ul class="list">
+              <li>Do 12 lat</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Galeria fryzur</h2>
+          <p>Wybrane realizacje. Kliknij, aby powiększyć.</p>
+        </div>
+        <div class="masonry reveal">
+          <!-- GALERIA: bez neon-hover, z lekkim zoom i lightbox -->
+          <figure class="tile"><img loading="lazy" src="Images/Photo-1.jpg" alt="Realizacja 1"></figure>
+          <figure class="tile delay-1"><img loading="lazy" src="Images/Photo-2.jpg" alt="Realizacja 2"></figure>
+          <figure class="tile delay-2"><img loading="lazy" src="Images/Photo-3.jpg" alt="Realizacja 3"></figure>
+          <figure class="tile"><img loading="lazy" src="Images/Photo-4.jpg" alt="Realizacja 4"></figure>
+          <figure class="tile delay-1"><img loading="lazy" src="Images/Photo-5.jpg" alt="Realizacja 5"></figure>
+          <figure class="tile delay-2"><img loading="lazy" src="Images/Photo-6.jpg" alt="Realizacja 6"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPINIE -->
+    <section id="reviews" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Opinie klientów</h2>
+          <p>Wasze słowa są dla nas najważniejsze — przewiń, aby zobaczyć więcej.</p>
+        </div>
+
+        <div class="reviews-wrap reveal">
+          <button class="rev-btn rev-left" aria-label="Przewiń w lewo">‹</button>
+          <div class="reviews" id="reviewsCarousel" role="list">
+            <!-- wiele opinii -->
+            <blockquote class="card review neon-hover" role="listitem">
+              <div class="stars" aria-hidden="true">★★★★★</div>
+              <p>„Najlepsze cięcie od lat — trafili w mój styl. Włosy układają się same!”</p>
+              <footer>— Ania K.</footer>
+            </blockquote>
+
+            <blockquote class="card review neon-hover">
+              <div class="stars">★★★★★</div>
+              <p>„Profesjonalna kolorystyka, piękny efekt. Czułam się zaopiekowana.”</p>
+              <footer>— Marta W.</footer>
+            </blockquote>
+
+            <blockquote class="card review neon-hover">
+              <div class="stars">★★★★☆</div>
+              <p>„Szybko, fachowo i przemiła obsługa. Polecam!”</p>
+              <footer>— Paweł S.</footer>
+            </blockquote>
+
+            <blockquote class="card review neon-hover">
+              <div class="stars">★★★★★</div>
+              <p>„Cudowna regeneracja włosów — efekt widoczny już po pierwszym zabiegu.”</p>
+              <footer>— Karolina Z.</footer>
+            </blockquote>
+
+            <blockquote class="card review neon-hover">
+              <div class="stars">★★★★★</div>
+              <p>„Świetna atmosfera i eleganckie wnętrze. Wrócę na pewno!”</p>
+              <footer>— Magda P.</footer>
+            </blockquote>
+
+            <blockquote class="card review neon-hover">
+              <div class="stars">★★★★☆</div>
+              <p>„Dokładne cięcie i porady pielęgnacyjne. Warto umówić się wcześniej.”</p>
+              <footer>— Tomek R.</footer>
+            </blockquote>
+
+            <blockquote class="card review neon-hover">
+              <div class="stars">★★★★★</div>
+              <p>„Ciepłe podejście, świetna stylistka — najlepsze miejsce w mieście.”</p>
+              <footer>— Ola M.</footer>
+            </blockquote>
+          </div>
+          <button class="rev-btn rev-right" aria-label="Przewiń w prawo">›</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Blog: pielęgnacja włosów</h2>
+          <p>Porady od naszych stylistów — rozwijaj aby przeczytać całość.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card blog-post reveal neon-hover" data-post>
+            <h3>Jak myć włosy, żeby dłużej były świeże?</h3>
+            <p class="meta">3 min • Porady</p>
+            <p class="excerpt">Dobór temperatury wody i technika mycia mają znaczenie…</p>
+            <div class="more">
+              <p>Zacznij od ciepłego spłukania, delikatnie masuj skórę głowy. Używaj małej ilości szamponu i powtórz, jeśli potrzebujesz. Zakończ chłodniejszym strumieniem wody, aby domknąć łuski włosa.</p>
+            </div>
+            <button class="link more-toggle" aria-expanded="false">Czytaj więcej</button>
+          </article>
+
+          <article class="card blog-post reveal neon-hover delay-1" data-post>
+            <h3>Olejowanie: który olej wybrać?</h3>
+            <p class="meta">4 min • Pielęgnacja</p>
+            <p class="excerpt">Wybierz olej do porowatości włosa — to klucz do sukcesu…</p>
+            <div class="more">
+              <p>Dla włosów wysokoporowatych: lniany czy z ostropestu. Dla średnich: oliwa z oliwek, olej migdałowy. Dla niskoporowatych: kokosowy lub babassu. Nakładaj umiarkowanie i testuj.</p>
+            </div>
+            <button class="link more-toggle" aria-expanded="false">Czytaj więcej</button>
+          </article>
+
+          <article class="card blog-post reveal neon-hover" data-post>
+            <h3>Suszarka bez szkody</h3>
+            <p class="meta">2 min • Stylizacja</p>
+            <p class="excerpt">Trzymaj suszarkę w odległości i używaj termoochrony.</p>
+            <div class="more">
+              <p>Ustaw średnią temperaturę, trzymaj urządzenie 15–20 cm od włosów, używaj koncentratora i zakończ chłodnym nawiewem. Zawsze stosuj ochronę termiczną.</p>
+            </div>
+            <button class="link more-toggle" aria-expanded="false">Czytaj więcej</button>
+          </article>
+
+          <article class="card blog-post reveal neon-hover delay-1" data-post>
+            <h3>Jak zapuszczać grzywkę bez frustracji</h3>
+            <p class="meta">3 min • Lifestyle</p>
+            <p class="excerpt">Używaj spinek i lekkiego cieniowania, aby przejście było łagodne.</p>
+            <div class="more">
+              <p>Regularne podcinanie końcówek, zmiana przedziałka i lekkie teksturyzowanie pomogą w estetycznym zapuszczaniu grzywki bez konieczności ciągłych wizyt.</p>
+            </div>
+            <button class="link more-toggle" aria-expanded="false">Czytaj więcej</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA + KONTAKT -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Kontakt i dojazd</h2>
+          <p>Masz pytania lub chcesz umówić się telefonicznie? Skontaktuj się.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card reveal neon-hover">
+            <h3>Formularz kontaktowy</h3>
+            <form class="form contact-form" novalidate>
+              <div class="field">
+                <label for="cname">Imię</label>
+                <input id="cname" name="cname" type="text" placeholder="Twoje imię" required>
+                <small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="cemail">Email</label>
+                <input id="cemail" name="cemail" type="email" placeholder="twoj@email.pl" required>
+                <small class="error" aria-live="polite"></small>
+              </div>
+              <div class="field">
+                <label for="cmessage">Wiadomość</label>
+                <textarea id="cmessage" name="cmessage" rows="4" placeholder="Napisz kilka słów…" required></textarea>
+                <small class="error" aria-live="polite"></small>
+              </div>
+              <button type="submit" class="btn btn-primary contact-submit">Wyślij wiadomość</button>
+              <p class="form-note" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="card reveal neon-hover">
+            <h3>Gdzie nas znaleźć</h3>
+            <p class="muted">Przykładowa lokalizacja — sprawdź trasę w swojej nawigacji.</p>
+            <div class="map">
+              <iframe
+                title="Mapa dojazdu"
+                src="https://maps.google.com/maps?q=Warsaw%20Poland&z=13&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="muted small">Adres: ul. Przykładowa 12, Warszawa</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Studio Fryzur — minimalizm z neonem.</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" aria-label="Do góry">↑</a>
+
+  <!-- LIGHTBOX MARKUP -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Zamknij">✕</button>
+    <button class="lb-prev" aria-label="Poprzednie">←</button>
+    <div class="lb-stage">
+      <img id="lightboxImage" src="" alt="">
+      <div class="lb-caption" id="lightboxCaption"></div>
+    </div>
+    <button class="lb-next" aria-label="Następne">→</button>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
